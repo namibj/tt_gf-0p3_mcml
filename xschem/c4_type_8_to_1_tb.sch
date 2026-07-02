@@ -68,8 +68,8 @@ rainbow=0
 dataset=-1
 subdivy=1}
 B 2 2960 -4860 7750 -2480 {flags=graph
-y1=-2.2
-y2=3.4
+y1=-2.2979854
+y2=0.45452655
 ypos1=0
 ypos2=2
 divy=5
@@ -251,7 +251,6 @@ N 80 -1340 120 -1340 {lab=VDD}
 N 80 -1100 120 -1100 {lab=0}
 N -620 -1300 -520 -1300 {lab=#net5}
 N -620 -1320 -620 -1300 {lab=#net5}
-N -660 -1260 -520 -1260 {lab=#net6}
 N -160 -1180 -120 -1180 {lab=div2_clk_p}
 N -160 -1140 -120 -1140 {lab=div2_clk_n}
 N 480 -1180 520 -1180 {lab=div2_clk_n}
@@ -269,12 +268,12 @@ N -1280 -1220 -1280 -1180 {lab=0}
 N -1280 -1220 -1240 -1220 {lab=0}
 N -1240 -1270 -1240 -1220 {lab=0}
 N -1280 -1270 -1240 -1270 {lab=0}
-N -760 -1260 -660 -1260 {lab=#net6}
+N -660 -1260 -520 -1260 {lab=#net6}
 N -760 -1320 -620 -1320 {lab=#net5}
 N -1380 -1240 -1380 -1220 {lab=0}
 N -1280 -1240 -1280 -1220 {lab=0}
-N 480 -1300 720 -1300 {lab=#net7}
-N 480 -1260 680 -1260 {lab=#net8}
+N 480 -1300 720 -1300 {lab=#net6}
+N 480 -1260 680 -1260 {lab=#net5}
 N -1130 -920 -1130 -900 {lab=div2_common_mode}
 N -1130 -1120 -1130 -1100 {lab=div2_common_mode}
 N -1280 -1080 -1280 -1060 {lab=div2_common_mode}
@@ -295,10 +294,10 @@ N -1103.305878170165 -2090 -1103.305878170165 -2040 {lab=0}
 N -1143.305878170165 -2090 -1103.305878170165 -2090 {lab=0}
 N -1243.305878170165 -2060 -1243.305878170165 -2040 {lab=0}
 N -1143.305878170165 -2060 -1143.305878170165 -2040 {lab=0}
-N 480 -2300 520 -2300 {lab=#net9}
-N 480 -2260 520 -2260 {lab=#net10}
-N -40 -2260 120 -2260 {lab=#net11}
-N -40 -2300 120 -2300 {lab=#net12}
+N 480 -2300 520 -2300 {lab=#net7}
+N 480 -2260 520 -2260 {lab=#net8}
+N -40 -2260 120 -2260 {lab=#net9}
+N -40 -2300 120 -2300 {lab=#net10}
 N -1141.691137783629 -2340 -1101.691137783629 -2340 {lab=clk_buf_neg_tail_bias}
 N -1181.691137783629 -2340 -1141.691137783629 -2340 {lab=clk_buf_neg_tail_bias}
 N -1181.691137783629 -2340 -1181.691137783629 -2290 {lab=clk_buf_neg_tail_bias}
@@ -350,8 +349,8 @@ N 480 -2880 640 -2880 {lab=out_p}
 N 1770 -1180 1810 -1180 {lab=0}
 N 1770 -1420 1810 -1420 {lab=VDD}
 N 1770 -1260 1810 -1260 {lab=clk_buf_tail_bias}
-N 2170 -1380 2370 -1380 {lab=#net13}
-N 2170 -1340 2370 -1340 {lab=#net14}
+N 2170 -1380 2370 -1380 {lab=#net11}
+N 2170 -1340 2370 -1340 {lab=#net12}
 N 1650 -1340 1810 -1340 {lab=clk_2}
 N 1650 -1380 1810 -1380 {lab=clk_0}
 N 1770 -1220 1810 -1220 {lab=clk_buf_neg_tail_bias}
@@ -364,8 +363,8 @@ N 2330 -1220 2370 -1220 {lab=clk_buf_neg_tail_bias}
 N 1770 -800 1810 -800 {lab=0}
 N 1770 -1040 1810 -1040 {lab=VDD}
 N 1770 -880 1810 -880 {lab=clk_buf_tail_bias}
-N 2170 -1000 2370 -1000 {lab=#net15}
-N 2170 -960 2370 -960 {lab=#net16}
+N 2170 -1000 2370 -1000 {lab=#net13}
+N 2170 -960 2370 -960 {lab=#net14}
 N 1650 -960 1810 -960 {lab=clk_3}
 N 1650 -1000 1810 -1000 {lab=clk_1}
 N 1770 -840 1810 -840 {lab=clk_buf_neg_tail_bias}
@@ -379,34 +378,23 @@ N -850 -1040 -760 -1040 {lab=clk_0_s}
 N -850 -980 -760 -980 {lab=clk_2_s}
 N -1000 -980 -910 -980 {lab=div2_clk_n}
 N -1000 -1040 -910 -1040 {lab=div2_clk_p}
-N -180 -1740 -140 -1740 {lab=0}
-N -180 -1980 -140 -1980 {lab=VDD}
-N -180 -1820 -140 -1820 {lab=clk_buf_tail_bias}
-N -180 -1900 680 -1900 {lab=#net8}
-N -180 -1940 720 -1940 {lab=#net7}
-N -180 -1780 -140 -1780 {lab=clk_buf_neg_tail_bias}
-N -660 -1940 -660 -1260 {lab=#net6}
-N -620 -1900 -620 -1320 {lab=#net5}
-N -620 -1900 -540 -1900 {lab=#net5}
-N -660 -1940 -540 -1940 {lab=#net6}
-N 720 -1940 720 -1300 {lab=#net7}
-N 680 -1900 680 -1260 {lab=#net8}
+N -480 -1740 -440 -1740 {lab=0}
+N -480 -1980 -440 -1980 {lab=VDD}
+N -480 -1820 -440 -1820 {lab=clk_buf_tail_bias}
+N -480 -1780 -440 -1780 {lab=clk_buf_neg_tail_bias}
+N -960 -1940 -840 -1940 {lab=clk_c8_1}
+N 720 -1940 720 -1300 {lab=#net6}
+N 680 -1900 680 -1260 {lab=#net5}
 N 80 -1520 120 -1520 {lab=0}
 N 80 -1760 120 -1760 {lab=VDD}
 N 80 -1600 120 -1600 {lab=clk_buf_tail_bias}
 N 80 -1560 120 -1560 {lab=clk_buf_neg_tail_bias}
-N -120 -1720 -120 -1300 {lab=#net17}
-N -120 -1720 120 -1720 {lab=#net17}
-N -160 -1300 -120 -1300 {lab=#net17}
-N -80 -1680 -80 -1260 {lab=#net18}
-N -80 -1680 120 -1680 {lab=#net18}
-N -160 -1260 -80 -1260 {lab=#net18}
-N -20 -1440 520 -1440 {lab=clk_c8_2}
-N -20 -1440 -20 -1260 {lab=clk_c8_2}
-N -20 -1260 120 -1260 {lab=clk_c8_2}
-N 20 -1300 120 -1300 {lab=clk_c8_0}
-N 20 -1400 20 -1300 {lab=clk_c8_0}
-N 20 -1400 560 -1400 {lab=clk_c8_0}
+N -120 -1720 -120 -1300 {lab=#net15}
+N -120 -1720 120 -1720 {lab=#net15}
+N -80 -1680 -80 -1260 {lab=#net16}
+N -80 -1680 120 -1680 {lab=#net16}
+N -20 -1440 -20 -1260 {lab=#net16}
+N 20 -1400 20 -1300 {lab=#net15}
 N 560 -1720 560 -1400 {lab=clk_c8_0}
 N 520 -1680 520 -1440 {lab=clk_c8_2}
 N 480 -1680 520 -1680 {lab=clk_c8_2}
@@ -434,29 +422,29 @@ N -560 -3490 -520 -3490 {lab=div2_tail_bias}
 N 80 -3490 120 -3490 {lab=div2_tail_bias}
 N -760 -3570 -660 -3570 {lab=clk_c16_1}
 N -760 -3630 -620 -3630 {lab=clk_c16_3}
-N 480 -3610 720 -3610 {lab=#net19}
-N 480 -3570 680 -3570 {lab=#net20}
+N 480 -3610 720 -3610 {lab=#net17}
+N 480 -3570 680 -3570 {lab=#net18}
 N -180 -4050 -140 -4050 {lab=0}
 N -180 -4290 -140 -4290 {lab=VDD}
 N -180 -4130 -140 -4130 {lab=clk_buf_tail_bias}
-N -180 -4210 680 -4210 {lab=#net20}
-N -180 -4250 720 -4250 {lab=#net19}
+N -180 -4210 680 -4210 {lab=#net18}
+N -180 -4250 720 -4250 {lab=#net17}
 N -180 -4090 -140 -4090 {lab=clk_buf_neg_tail_bias}
 N -660 -4250 -660 -3570 {lab=clk_c16_1}
 N -620 -4210 -620 -3630 {lab=clk_c16_3}
 N -620 -4210 -540 -4210 {lab=clk_c16_3}
-N 720 -4250 720 -3610 {lab=#net19}
-N 680 -4210 680 -3570 {lab=#net20}
+N 720 -4250 720 -3610 {lab=#net17}
+N 680 -4210 680 -3570 {lab=#net18}
 N 80 -3830 120 -3830 {lab=0}
 N 80 -4070 120 -4070 {lab=VDD}
 N 80 -3910 120 -3910 {lab=clk_buf_tail_bias}
 N 80 -3870 120 -3870 {lab=clk_buf_neg_tail_bias}
-N -120 -4030 -120 -3610 {lab=#net21}
-N -120 -4030 120 -4030 {lab=#net21}
-N -160 -3610 -120 -3610 {lab=#net21}
-N -80 -3990 -80 -3570 {lab=#net22}
-N -80 -3990 120 -3990 {lab=#net22}
-N -160 -3570 -80 -3570 {lab=#net22}
+N -120 -4030 -120 -3610 {lab=#net19}
+N -120 -4030 120 -4030 {lab=#net19}
+N -160 -3610 -120 -3610 {lab=#net19}
+N -80 -3990 -80 -3570 {lab=#net20}
+N -80 -3990 120 -3990 {lab=#net20}
+N -160 -3570 -80 -3570 {lab=#net20}
 N -20 -3750 520 -3750 {lab=clk_c16_2}
 N -20 -3750 -20 -3570 {lab=clk_c16_2}
 N -20 -3570 120 -3570 {lab=clk_c16_2}
@@ -506,6 +494,24 @@ N -660 -4250 -540 -4250 {lab=clk_c16_1}
 N -850 -4250 -660 -4250 {lab=clk_c16_1}
 N -850 -4210 -620 -4210 {lab=clk_c16_3}
 N -1250 -4210 -1210 -4210 {lab=clk_c16_3_retimed}
+N -20 -1260 120 -1260 {lab=#net16}
+N -80 -1260 -20 -1260 {lab=#net16}
+N -160 -1260 -80 -1260 {lab=#net16}
+N 20 -1300 120 -1300 {lab=#net15}
+N -120 -1300 20 -1300 {lab=#net15}
+N -160 -1300 -120 -1300 {lab=#net15}
+N -280 -1940 720 -1940 {lab=#net6}
+N -620 -1420 -620 -1320 {lab=#net5}
+N -620 -1420 -240 -1420 {lab=#net5}
+N -240 -1900 -240 -1420 {lab=#net5}
+N -240 -1900 680 -1900 {lab=#net5}
+N -280 -1940 -280 -1460 {lab=#net6}
+N -660 -1460 -660 -1260 {lab=#net6}
+N -660 -1460 -280 -1460 {lab=#net6}
+N -760 -1260 -660 -1260 {lab=#net6}
+N -480 -1900 -240 -1900 {lab=#net5}
+N -480 -1940 -280 -1940 {lab=#net6}
+N -960 -1900 -840 -1900 {lab=clk_c8_3}
 C {code_shown.sym} 805 -745 0 0 {name=NGSPICE only_toplevel=true format="tcleval( @value )" value="
 **.include $::180MCU_MODELS/design.ngspice
 **.lib $::180MCU_MODELS/sm141064.ngspice typical
@@ -585,8 +591,8 @@ C {code_shown.sym} 805 -745 0 0 {name=NGSPICE only_toplevel=true format="tcleval
 * Let's sweep codes for coarse frequency and latch current
 * for maybe finding how fast this particular latch config
 * (with the inline buffers) can divide
-.STEP OCT latch_tail_current 64u 256u 1
-.STEP vco_load_pfet_code 0 18 1
+*.STEP OCT latch_tail_current 64u 256u 1
+*.STEP vco_load_pfet_code 0 18 1
 
 
 **.control
@@ -892,11 +898,11 @@ C {lab_wire.sym} 2820 -1000 0 1 {name=p76 sig_type=std_logic lab=clk_1_s}
 C {lab_wire.sym} 2820 -960 0 1 {name=p77 sig_type=std_logic lab=clk_3_s}
 C {lab_wire.sym} -760 -1040 0 1 {name=p78 sig_type=std_logic lab=clk_0_s}
 C {lab_wire.sym} -760 -980 0 1 {name=p79 sig_type=std_logic lab=clk_2_s}
-C {clk_buf.sym} -360 -1860 0 1 {name=x13}
-C {lab_wire.sym} -140 -1980 0 1 {name=p80 sig_type=std_logic lab=VDD}
-C {lab_wire.sym} -140 -1820 0 1 {name=p81 sig_type=std_logic lab=clk_buf_tail_bias}
-C {gnd.sym} -140 -1740 0 1 {name=l29 lab=0}
-C {lab_wire.sym} -140 -1780 0 1 {name=p82 sig_type=std_logic lab=clk_buf_neg_tail_bias}
+C {clk_buf.sym} -660 -1860 0 1 {name=x13}
+C {lab_wire.sym} -440 -1980 0 1 {name=p80 sig_type=std_logic lab=VDD}
+C {lab_wire.sym} -440 -1820 0 1 {name=p81 sig_type=std_logic lab=clk_buf_tail_bias}
+C {gnd.sym} -440 -1740 0 1 {name=l29 lab=0}
+C {lab_wire.sym} -440 -1780 0 1 {name=p82 sig_type=std_logic lab=clk_buf_neg_tail_bias}
 C {clk_buf.sym} 300 -1640 0 0 {name=x14}
 C {lab_wire.sym} 80 -1760 0 0 {name=p83 sig_type=std_logic lab=VDD}
 C {lab_wire.sym} 80 -1600 0 0 {name=p84 sig_type=std_logic lab=clk_buf_tail_bias}
@@ -1011,3 +1017,5 @@ C {lab_wire.sym} -810 -4130 0 1 {name=p135 sig_type=std_logic lab=div2_tail_bias
 C {gnd.sym} -810 -4050 0 1 {name=l34 lab=0}
 C {lab_wire.sym} -1250 -4250 0 0 {name=p136 sig_type=std_logic lab=clk_c16_1_retimed}
 C {lab_wire.sym} -1250 -4210 0 0 {name=p137 sig_type=std_logic lab=clk_c16_3_retimed}
+C {lab_wire.sym} -960 -1940 0 0 {name=p138 sig_type=std_logic lab=clk_c8_1}
+C {lab_wire.sym} -960 -1900 0 0 {name=p139 sig_type=std_logic lab=clk_c8_3}
