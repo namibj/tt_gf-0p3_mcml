@@ -261,3 +261,22 @@ model=nfet_03v3
 spiceprefix=X
 }
 C {ipin.sym} 340 -550 2 1 {name=p15 sig_type=std_logic lab=neg_tail_bias}
+C {code_shown.sym} 75 -1085 0 0 {name="NGSPICE2" only_toplevel="true" format="tcleval( @value )" value="
+.param clk_buf_fwd_w=16u
+.param clk_buf_fwd_fingers=2
+.param clk_buf_in_out_ratio=0.55
+.param clk_buf_tail_fingers=4
+.param clk_buf_tail_ratio=4
+.param clk_buf_tail_l=1u
+.param clk_buf_load_w=2u
+.param clk_buf_load_r=4k
+.param clk_buf_load_l='clk_buf_load_r/1000 * clk_buf_load_w'
+.param clk_buf_neg_ratio=0.155
+.param clk_buf_neg_w='clk_buf_fwd_w * clk_buf_neg_ratio'
+.param clk_buf_neg_fingers=1
+.param clk_buf_neg_tail_ratio=5
+.param clk_buf_neg_tail_adjust=1.5
+.param clk_buf_tail_current=512u
+
+.param clk_buf_tb_fan_out=1.78039
+.param clk_buf_tb_freq=2.5G" spice_ignore}

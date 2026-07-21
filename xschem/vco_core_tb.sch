@@ -6,15 +6,15 @@ S {}
 F {}
 E {}
 B 2 -1500 40 760 660 {flags=graph
-y1=0.958
-y2=5.028
+y1=-1.2709278
+y2=0.9270596
 ypos1=0
 ypos2=2
 divy=5
 subdivy=1
 unity=1
-x1=2.5e-09
-x2=5.25e-08
+x1=-1.9085638e-08
+x2=5.679827e-07
 divx=5
 subdivx=1
 xlabmag=1.0
@@ -112,14 +112,14 @@ N -540 -260 -500 -260 {lab=0}
 N -1360 -580 -1260 -580 {lab=0}
 N -1260 -580 -1260 -540 {lab=0}
 C {code_shown.sym} 805 -745 0 0 {name=NGSPICE only_toplevel=true format="tcleval( @value )" value="
-**.include $::180MCU_MODELS/design.ngspice
-**.lib $::180MCU_MODELS/sm141064.ngspice typical
-**.lib $::180MCU_MODELS/sm141064.ngspice res_typical
+.include $::180MCU_MODELS/design.ngspice
+.lib $::180MCU_MODELS/sm141064.ngspice typical
+.lib $::180MCU_MODELS/sm141064.ngspice res_typical
 
-* Xyce-only:
-.include $::PDK_ROOT/gf180mcuD/libs.tech/xyce/design.xyce
-.lib $::PDK_ROOT/gf180mcuD/libs.tech/xyce/sm141064.xyce typical
-.lib $::PDK_ROOT/gf180mcuD/libs.tech/xyce/sm141064.xyce res_typical
+*** Xyce-only:
+**.include $::PDK_ROOT/gf180mcuD/libs.tech/xyce/design.xyce
+**.lib $::PDK_ROOT/gf180mcuD/libs.tech/xyce/sm141064.xyce typical
+**.lib $::PDK_ROOT/gf180mcuD/libs.tech/xyce/sm141064.xyce res_typical
 
 
 .option savecurrents
@@ -148,9 +148,9 @@ C {code_shown.sym} 805 -745 0 0 {name=NGSPICE only_toplevel=true format="tcleval
 .param vco_takeoff_load_r='(vco_load_r / vco_takeoff_ratio) * vco_takeoff_load_adjust'
 .param vco_takeoff_load_l='vco_takeoff_load_r/1000 * vco_takeoff_load_w'
 .param vco_takeoff_tail_adjust=1
-.param vco_tail_current=128u
+.param vco_tail_current=1024u
 
-.param vco_load_pfet_code='30'
+.param vco_load_pfet_code='0'
 .param vco_load_pfet_bit_0='vco_load_pfet_code % 2'
 .param vco_load_pfet_bit_1='int(vco_load_pfet_code / 2) % 2'
 .param vco_load_pfet_bit_2='int(vco_load_pfet_code / 4) % 2'
@@ -166,32 +166,33 @@ C {code_shown.sym} 805 -745 0 0 {name=NGSPICE only_toplevel=true format="tcleval
 *.pss 1G 5n clk_0 100 20
 
 
-*Xyce-only:
-.TRAN 100p 50n
-.MEASURE TRAN output_freq FREQ V(clk_0, clk_2) TD=20n
-.MEASURE TRAN vco_load_pfet_code EQN\{vco_load_pfet_code\}
-.MEASURE TRAN vco_tail_current EQN\{vco_tail_current\}
+**Xyce-only:
+*.TRAN 500p 500n
+*.MEASURE TRAN output_freq FREQ V(clk_0, clk_2) TD=20n
+*.MEASURE TRAN vco_load_pfet_code EQN\{vco_load_pfet_code\}
+*.MEASURE TRAN vco_tail_current EQN\{vco_tail_current\}
 *.PRINT TRAN FORMAT=raw file=vco_core_tb.raw v(*) i(*)
+*
+** First we test a very condensed run, before we put the effort in for the full large one.
+**.STEP OCT vco_tail_current 64u 256u 3
+**.STEP vco_load_pfet_code 1 10 3
+*
+**.STEP OCT vco_tail_current 4u 1024u 3
+**.STEP vco_load_pfet_code 1 31 1
+*
 
-* First we test a very condensed run, before we put the effort in for the full large one.
-*.STEP OCT vco_tail_current 64u 256u 3
-*.STEP vco_load_pfet_code 1 10 3
-
-.STEP OCT vco_tail_current 4u 1024u 3
-.STEP vco_load_pfet_code 1 31 1
-
-**.control
-**save all
-*save sub
-*save internals
+.control
+save all
+save sub
+save internals
 *show
-*op
-*run
-**tran 5p 50n
-**plot v(clk_0) v(clk_1) v(clk_2) v(clk_3)
-**plot net1 net2 net3 net4 x1.net1
-**write vco_core_tb.raw all
-**.endc
+op
+run
+tran 5p 50n
+plot v(clk_0) v(clk_1) v(clk_2) v(clk_3)
+plot net1 net2 net3 net4 x1.net1 x1.net3
+write vco_core_tb.raw all
+.endc
 "}
 C {vco_core_segment.sym} -320 -380 0 0 {name=x1}
 C {symbols/nfet_03v3.sym} -1280 -430 0 0 {name=M1
@@ -235,7 +236,7 @@ C {lab_wire.sym} 100 -340 0 0 {name=p11 sig_type=std_logic lab=tail_bias}
 C {lab_wire.sym} 100 -300 0 0 {name=p12 sig_type=std_logic lab=takeoff_tail_bias}
 C {lab_wire.sym} -1220 -480 0 1 {name=p13 sig_type=std_logic lab=tail_bias}
 C {lab_wire.sym} -1220 -280 0 1 {name=p16 sig_type=std_logic lab=takeoff_tail_bias}
-C {vsource.sym} -1360 -610 0 1 {name=V1 value=3.3 savecurrent=false}
+C {vsource.sym} -1360 -610 0 1 {name=V1 value=1.03 savecurrent=true}
 C {isource.sym} -1360 -430 2 0 {name=I0 value="'vco_tail_current'"}
 C {isource.sym} -1360 -230 2 0 {name=I1 value="'vco_tail_current * vco_takeoff_ratio * vco_takeoff_tail_adjust'"}
 C {lab_wire.sym} -1220 -660 0 1 {name=p18 sig_type=std_logic lab=VDD}

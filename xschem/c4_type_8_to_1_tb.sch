@@ -6,14 +6,14 @@ S {}
 F {}
 E {}
 B 2 -1500 40 760 660 {flags=graph
-y1=1.1559607
-y2=2.9991607
+y1=-2
+y2=3.2
 ypos1=0
 ypos2=2
 divy=5
 unity=1
-x1=2.5653501e-08
-x2=3.4879689e-08
+x1=2.8524274e-08
+x2=3.1442607e-08
 divx=5
 subdivx=1
 xlabmag=1.0
@@ -37,14 +37,14 @@ rainbow=0
 dataset=-1
 subdivy=1}
 B 2 2960 -2420 7750 -40 {flags=graph
-y1=1.5053449
-y2=3.799105
+y1=-2.2
+y2=3.4
 ypos1=0
 ypos2=2
 divy=5
 unity=1
-x1=2.5653501e-08
-x2=3.4879689e-08
+x1=2.8524274e-08
+x2=3.1442607e-08
 divx=5
 subdivx=1
 xlabmag=1.0
@@ -60,7 +60,7 @@ color="4 5 6 7 8 4"
 unitx=1
 logx=0
 logy=0
-hilight_wave=2
+hilight_wave=-1
 autoload=1
 sim_type=tran
 rawfile=$netlist_dir/c4_type_8_to_1_tb.raw
@@ -68,14 +68,14 @@ rainbow=0
 dataset=-1
 subdivy=1}
 B 2 2960 -4860 7750 -2480 {flags=graph
-y1=-2.2979854
-y2=0.45452655
+y1=-2.2
+y2=3.4
 ypos1=0
 ypos2=2
 divy=5
 unity=1
-x1=2.5653501e-08
-x2=3.4879689e-08
+x1=2.8524274e-08
+x2=3.1442607e-08
 divx=5
 subdivx=1
 xlabmag=1.0
@@ -108,8 +108,8 @@ ypos1=0
 ypos2=2
 divy=5
 unity=1
-x1=2.5653501e-08
-x2=3.4879689e-08
+x1=2.8524274e-08
+x2=3.1442607e-08
 divx=5
 subdivx=1
 xlabmag=1.0
@@ -127,12 +127,10 @@ logy=0
 hilight_wave=2
 autoload=1
 sim_type=tran
-rawfile=$netlist_dir/c4_type_8_to_1_tb.raw
 rainbow=0
-dataset=-1
 subdivy=1
 linewidth_mult=4
-}
+dataset=15}
 B 2 2960 -9740 7750 -7360 {flags=graph
 y1=-2.2
 y2=2.2
@@ -140,8 +138,8 @@ ypos1=0
 ypos2=2
 divy=5
 unity=1
-x1=2.5653501e-08
-x2=3.4879689e-08
+x1=2.8524274e-08
+x2=3.1442607e-08
 divx=5
 subdivx=1
 xlabmag=1.0
@@ -159,12 +157,10 @@ logy=0
 hilight_wave=2
 autoload=1
 sim_type=tran
-rawfile=$netlist_dir/c4_type_8_to_1_tb.raw
 rainbow=0
-dataset=-1
 subdivy=1
 linewidth_mult=4
-}
+dataset=1}
 N -540 -500 -500 -500 {lab=VDD}
 N 100 -500 140 -500 {lab=VDD}
 N 100 -260 140 -260 {lab=0}
@@ -549,9 +545,9 @@ C {code_shown.sym} 805 -745 0 0 {name=NGSPICE only_toplevel=true format="tcleval
 .param vco_takeoff_load_r='(vco_load_r / vco_takeoff_ratio) * vco_takeoff_load_adjust'
 .param vco_takeoff_load_l='vco_takeoff_load_r/1000 * vco_takeoff_load_w'
 .param vco_takeoff_tail_adjust=1
-.param vco_tail_current=512u
+.param vco_tail_current=768u
 
-.param vco_load_pfet_code='26'
+.param vco_load_pfet_code='4'
 .param vco_load_pfet_bit_0='vco_load_pfet_code % 2'
 .param vco_load_pfet_bit_1='int(vco_load_pfet_code / 2) % 2'
 .param vco_load_pfet_bit_2='int(vco_load_pfet_code / 4) % 2'
@@ -567,19 +563,27 @@ C {code_shown.sym} 805 -745 0 0 {name=NGSPICE only_toplevel=true format="tcleval
 *.pss 1G 5n clk_0 100 20
 
 
-*Xyce-only:
-.TRAN 100p 50n
-.MEASURE TRAN output_freq FREQ V(clk_0, clk_2) TD=20n
-.RESULT \{output_freq\}
-.MEASURE TRAN vco_load_pfet_code EQN\{vco_load_pfet_code\}
-.RESULT \{vco_load_pfet_code\}
-*.MEASURE TRAN vco_tail_current EQN\{vco_tail_current\}
-.MEASURE TRAN latch_tail_current EQN\{latch_tail_current\}
-.RESULT \{latch_tail_current\}
-.PRINT TRAN FORMAT=raw file=c4_type_8_to_1_tb.raw v(*) i(*)
+.param primary_clk_div_latch_multiplier=3
 
-.MEASURE TRAN mux2_clk_freq_is_ddr FREQ V(mux2_clk_p, mux2_clk_n) TD=20n
-.RESULT \{mux2_clk_freq_is_ddr\}
+*Xyce-only:
+.param dummy_parameter_for_dc_invocation=0
+.PRINT DC FILE=c4_type_8_to_1_tb.spice.op.raw FORMAT=STD v(*) i(*)
+.include c4_type_8_to_1_tb.spice.namesfile.gm_id_printlines
+*.OP
+.DC dummy_parameter_for_dc_invocation 1 1 1
+
+*.TRAN 100p 50n
+*.MEASURE TRAN output_freq FREQ V(clk_0, clk_2) TD=20n
+*.RESULT \{output_freq\}
+*.MEASURE TRAN vco_load_pfet_code EQN\{vco_load_pfet_code\}
+*.RESULT \{vco_load_pfet_code\}
+**.MEASURE TRAN vco_tail_current EQN\{vco_tail_current\}
+*.MEASURE TRAN latch_tail_current EQN\{latch_tail_current\}
+*.RESULT \{latch_tail_current\}
+*.PRINT TRAN FORMAT=raw file=c4_type_8_to_1_tb_param_run_1.raw v(*) i(*)
+*
+*.MEASURE TRAN mux2_clk_freq_is_ddr FREQ V(mux2_clk_p, mux2_clk_n) TD=20n
+*.RESULT \{mux2_clk_freq_is_ddr\}
 
 * First we test a very condensed run, before we put the effort in for the full large one.
 *.STEP OCT vco_tail_current 64u 256u 3
@@ -591,8 +595,9 @@ C {code_shown.sym} 805 -745 0 0 {name=NGSPICE only_toplevel=true format="tcleval
 * Let's sweep codes for coarse frequency and latch current
 * for maybe finding how fast this particular latch config
 * (with the inline buffers) can divide
-*.STEP OCT latch_tail_current 64u 256u 1
-*.STEP vco_load_pfet_code 0 18 1
+*.STEP OCT latch_tail_current 64u 100u 4
+*.STEP vco_load_pfet_code 0 12 2
+*.STEP primary_clk_div_latch_multiplier LIST 2 3
 
 
 **.control
@@ -707,7 +712,8 @@ C {code_shown.sym} 805 -1425 0 0 {name=NGSPICE1 only_toplevel=true format="tclev
 .param latch_load_l=\{latch_load_r/1000 * latch_load_w\}
 .param latch_tail_current=64u
 "}
-C {latch_fast.sym} -340 -1220 0 0 {name=x3}
+C {latch_fast.sym} -340 -1220 0 0 {name=x3
+m=\{primary_clk_div_latch_multiplier\}}
 C {symbols/nfet_03v3.sym} -1300 -1270 0 0 {name=M3
 L="\{latch_tail_l\}"
 W="\{latch_fwd_w * (1 + latch_pf_ratio) * latch_tail_ratio\}"
@@ -722,7 +728,8 @@ sa=0 sb=0 sd=0
 model=nfet_03v3
 spiceprefix=X
 }
-C {latch_fast.sym} 300 -1220 0 0 {name=x4}
+C {latch_fast.sym} 300 -1220 0 0 {name=x4
+m=\{primary_clk_div_latch_multiplier\}}
 C {lab_wire.sym} -560 -1340 0 0 {name=p4 sig_type=std_logic lab=VDD}
 C {lab_wire.sym} 80 -1340 0 0 {name=p14 sig_type=std_logic lab=VDD}
 C {lab_wire.sym} -120 -1180 0 1 {name=p15 sig_type=std_logic lab=div2_clk_p}
@@ -927,8 +934,10 @@ value=0
 footprint=1206
 device=resistor
 m=1}
-C {latch_fast.sym} -340 -3530 0 0 {name=x7}
-C {latch_fast.sym} 300 -3530 0 0 {name=x8}
+C {latch_fast.sym} -340 -3530 0 0 {name=x7
+m=1}
+C {latch_fast.sym} 300 -3530 0 0 {name=x8
+m=1}
 C {lab_wire.sym} -560 -3650 0 0 {name=p95 sig_type=std_logic lab=VDD}
 C {lab_wire.sym} 80 -3650 0 0 {name=p96 sig_type=std_logic lab=VDD}
 C {lab_wire.sym} -120 -3490 0 1 {name=p97 sig_type=std_logic lab=div4_clk_p}
@@ -999,7 +1008,8 @@ C {lab_wire.sym} 2330 -2920 0 0 {name=p125 sig_type=std_logic lab=VDD}
 C {lab_wire.sym} 2330 -2760 0 0 {name=p126 sig_type=std_logic lab=clk_buf_tail_bias}
 C {gnd.sym} 2330 -2680 0 0 {name=l32 lab=0}
 C {lab_wire.sym} 2330 -2720 0 0 {name=p127 sig_type=std_logic lab=clk_buf_neg_tail_bias}
-C {latch_fast.sym} 1120 -3950 0 0 {name=x19}
+C {latch_fast.sym} 1120 -3950 0 0 {name=x19
+m=1}
 C {lab_wire.sym} 900 -4070 0 0 {name=p86 sig_type=std_logic lab=VDD}
 C {lab_wire.sym} 1340 -3910 0 1 {name=p87 sig_type=std_logic lab=div4_clk_n}
 C {lab_wire.sym} 1340 -3870 0 1 {name=p128 sig_type=std_logic lab=div4_clk_p}
@@ -1009,7 +1019,8 @@ C {lab_wire.sym} 1400 -4030 0 1 {name=p130 sig_type=std_logic lab=clk_c16_0_reti
 C {lab_wire.sym} 1400 -3990 0 1 {name=p131 sig_type=std_logic lab=clk_c16_2_retimed}
 C {lab_wire.sym} -180 -2800 0 0 {name=p121 sig_type=std_logic lab=clk_c16_0_retimed}
 C {lab_wire.sym} -180 -2760 0 0 {name=p122 sig_type=std_logic lab=clk_c16_2_retimed}
-C {latch_fast.sym} -1030 -4170 0 1 {name=x20}
+C {latch_fast.sym} -1030 -4170 0 1 {name=x20
+m=1}
 C {lab_wire.sym} -810 -4290 0 1 {name=p132 sig_type=std_logic lab=VDD}
 C {lab_wire.sym} -1250 -4130 0 0 {name=p133 sig_type=std_logic lab=div4_clk_p}
 C {lab_wire.sym} -1250 -4090 0 0 {name=p134 sig_type=std_logic lab=div4_clk_n}

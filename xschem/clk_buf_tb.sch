@@ -130,28 +130,32 @@ C {code_shown.sym} 805 -745 0 0 {name=NGSPICE only_toplevel=true format="tcleval
 .param clk_buf_load_w=2u
 .param clk_buf_load_r=4k
 .param clk_buf_load_l='clk_buf_load_r/1000 * clk_buf_load_w'
-.param clk_buf_neg_ratio='0.155'
+.param clk_buf_neg_ratio='0.055'
 .param clk_buf_neg_w='clk_buf_fwd_w * clk_buf_neg_ratio'
 .param clk_buf_neg_fingers=1
 .param clk_buf_neg_tail_ratio=5
 .param clk_buf_neg_tail_adjust=1.5
 .param clk_buf_tail_current=512u
 
-.param clk_buf_tb_fan_out=1.78039
+*.param clk_buf_tb_fan_out=1.78039
+.param clk_buf_tb_fan_out=1
 .param clk_buf_tb_freq=2.5G
 
 .control
-save all
+save allv
 *tran 5p 5n
 *plot in_p in_n out_p out_n x1.net1
 *plot in_p in_n out_p out_n x1.net1 v(out2_p) v(out2_n) ((v(out_p) + v(out_n))/2) ((v(out2_p) + v(out2_n)) / 2)
-op
+dc
+print allv
+run
 write clk_buf_tb.raw
-ac dec 200 100M 100G
+run
+*ac dec 200 100M 100G
 *set units = degrees
 *plot (db(v(out2_n, out2_p) - v(out_n, out_p))) (cph(v(out2_n, out2_p) - v(out_n, out_p)) *(1/2/pi * 360/ 10))
 *plot (db( (v(out2_n, out2_p) - v(out_n, out_p))^5 )) (cph( (v(out2_n, out2_p) - v(out_n, out_p))^5 ) *(1/2/pi * 360/ 10)) (db(v(out2_n, out2_p) - v(out_n, out_p))) (cph(v(out2_n, out2_p) - v(out_n, out_p)) *(1/2/pi * 360/ 10)) (group_delay(  (v(out2_n, out2_p) - v(out_n, out_p)) ) / (1ps ))
-plot (db(v(out2_n, out2_p) - v(out_n, out_p))) (cph(v(out2_n, out2_p) - v(out_n, out_p)) *(1/2/pi * 360/ 10)) (group_delay(  (v(out2_n, out2_p) - v(out_n, out_p)) ) / (10ps ))
+*plot (db(v(out2_n, out2_p) - v(out_n, out_p))) (cph(v(out2_n, out2_p) - v(out_n, out_p)) *(1/2/pi * 360/ 10)) (group_delay(  (v(out2_n, out2_p) - v(out_n, out_p)) ) / (10ps ))
 .endc"}
 C {clk_buf.sym} -320 -380 0 0 {name=x1}
 C {symbols/nfet_03v3.sym} -1100 -850 0 0 {name=M1
