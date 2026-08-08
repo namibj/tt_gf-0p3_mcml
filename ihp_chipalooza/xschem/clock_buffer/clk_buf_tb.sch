@@ -724,8 +724,8 @@ C {code_shown.sym} 130 125 0 0 {name=MODELS1 only_toplevel=true
 format="tcleval( @value )"
 value="
 
-.lib /home/arjun/eda/pdks/IHP-Open-PDK/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerMOSlv.lib mos_tt
-.lib /home/arjun/eda/pdks/IHP-Open-PDK/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerRES.lib res_typ
+.lib /foss/pdks/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerMOSlv.lib mos_tt
+.lib /foss/pdks/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerRES.lib res_typ
 
 "}
 C {code_shown.sym} 1300 80 0 0 {name=s2 only_toplevel=false value="
