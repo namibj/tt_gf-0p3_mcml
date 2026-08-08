@@ -207,7 +207,7 @@ m=1
 body=VSS
 b=0
 mm_ok=1}
-C {vsource.sym} -10 -820 1 0 {name=V8 value="0.6" savecurrent=false}
+C {vsource.sym} -10 -820 1 0 {name=V8 value="0.94" savecurrent=false}
 C {gnd.sym} -80 -820 1 0 {name=l15 lab=0}
 C {sg13cmos5l_pr/sg13_lv_nmos.sym} -1100 -1230 0 0 {name=M2
 l="'clk_buf_tail_l'"
@@ -738,14 +738,15 @@ C {code_shown.sym} 1300 80 0 0 {name=s2 only_toplevel=false value="
 .param clk_buf_fwd_l=0.13u
 .param clk_buf_fwd_w=10u
 .param clk_buf_fwd_fingers=8
-.param clk_buf_in_out_ratio=0.45
+*.param clk_buf_in_out_ratio=0.45
+.param clk_buf_in_out_ratio=1
 
 .param clk_buf_tail_fingers=4
-.param clk_buf_tail_ratio=4
+.param clk_buf_tail_ratio=8
 .param clk_buf_tail_l=0.3u
 
-.param clk_buf_load_w=2u
-.param clk_buf_load_r=2.5k
+.param clk_buf_load_w='2u * 3'
+.param clk_buf_load_r='2.5k / 3'
 
 
 * IHP Rhigh sizing:
@@ -765,12 +766,13 @@ C {code_shown.sym} 1300 80 0 0 {name=s2 only_toplevel=false value="
 .param clk_buf_neg_tail_adjust=1.5
 
 * Conservative initial current for 1.2-V bring-up
-.param clk_buf_tail_current=200u
+.param clk_buf_tail_current='200u * 3'
 
-.param clk_buf_tb_fan_out=1
+.param clk_buf_tb_fan_out=2
 
 * 25.78125-Gb/s C8 phase-clock frequency
-.param clk_buf_tb_freq=3.22265625G
+* Actually, let's try the C4 version, which is the * 2:
+.param clk_buf_tb_freq='3.22265625G * 2'
 
 "}
 C {gnd.sym} -1620 -700 0 0 {name=l1 lab=0}
