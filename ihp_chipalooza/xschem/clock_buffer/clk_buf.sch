@@ -117,3 +117,4 @@ C {code_shown.sym} 75 -1085 0 0 {name="NGSPICE2" only_toplevel="true" format="tc
 
 
 " spice_ignore}
+C {sg13g2_pr/annotate_fet_params.sym} -690 -420 0 0 {name=annot1 ref=M1}

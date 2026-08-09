@@ -230,6 +230,10 @@ C {gnd.sym} -1520 -710 0 0 {name=l17 lab=0}
 C {lab_wire.sym} -1080 -1140 0 1 {name=p24 sig_type=std_logic lab=VSS}
 C {lab_wire.sym} -1080 -760 0 1 {name=p26 sig_type=std_logic lab=VSS}
 C {code.sym} 2072.5 -276.25 0 0 {name=s4 only_toplevel=false value="
+
+.include ../simulation/clk_buf_tb.save
+.save all
+
 .control
 
 
@@ -245,6 +249,8 @@ set xgridwidth=1
 
 
 op
+
+write $inputdir/clk_buf_tb.raw
 
 print v(vdd)
 print v(tail_bias) v(neg_tail_bias)
@@ -687,7 +693,9 @@ remzerovec
 
 wrdata $inputdir/clk_buf_waveforms.dat v(in_p) v(in_n) vin_diff vin_cm v(out_p) v(out_n) vout_diff vout_cm v(out2_p) v(out2_n) vout2_diff vout2_cm ivdd p_vdd
 
-write $inputdir/clk_buf_tb_tran.raw v(in_p) v(in_n) vin_diff vin_cm v(out_p) v(out_n) vout_diff vout_cm v(out2_p) v(out2_n) vout2_diff vout2_cm ivdd p_vdd
+*write $inputdir/clk_buf_tb_tran.raw v(in_p) v(in_n) vin_diff vin_cm v(out_p) v(out_n) vout_diff vout_cm v(out2_p) v(out2_n) vout2_diff vout2_cm ivdd p_vdd
+set nopadding
+write $inputdir/clk_buf_tb_tran.raw
 
 
 set hcopydevtype=svg
@@ -729,7 +737,6 @@ value="
 
 "}
 C {code_shown.sym} 1300 80 0 0 {name=s2 only_toplevel=false value="
-
 
 .option savecurrents
 .temp 27
@@ -776,3 +783,4 @@ C {code_shown.sym} 1300 80 0 0 {name=s2 only_toplevel=false value="
 
 "}
 C {gnd.sym} -1620 -700 0 0 {name=l1 lab=0}
+C {sg13g2_pr/annotate_fet_params.sym} -990 -800 0 0 {name=gm ref=M1}
