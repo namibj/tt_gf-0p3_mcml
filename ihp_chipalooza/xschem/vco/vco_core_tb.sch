@@ -252,23 +252,6 @@ device=resistor
 m=1}
 C {lab_wire.sym} -920 -600 0 1 {name=p3 sig_type=std_logic lab=pfet_size_3}
 C {gnd.sym} -1000 -530 0 0 {name=l10 lab=0}
-C {code.sym} 992.5 653.75 0 0 {name=s4 only_toplevel=false value="
-
-.control
-save all
-save sub
-save internals
-*show
-op
-run
-tran 5p 50n
-plot v(clk_0) v(clk_1) v(clk_2) v(clk_3)
-plot net1 net2 net3 net4 x1.net1 x1.net3
-write vco_core_tb.raw all
-.endc
-
-"
-}
 C {code_shown.sym} 730 -985 0 0 {name=MODELS1 only_toplevel=true
 format="tcleval( @value )"
 value="
@@ -277,3 +260,20 @@ value="
 .lib /foss/pdks/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerRES.lib res_typ
 
 "}
+C {code.sym} 902.5 583.75 0 0 {name=s4 only_toplevel=false value="
+
+.control
+save all
+save sub
+save internals
+
+op
+write vco_core_tb_op.raw all
+
+tran 5p 50n
+write vco_core_tb.raw all
+
+.endc
+
+"
+}
