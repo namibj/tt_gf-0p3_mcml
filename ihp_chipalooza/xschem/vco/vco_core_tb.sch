@@ -178,7 +178,7 @@ C {code_shown.sym} 805 -745 0 0 {name=NGSPICE only_toplevel=true format="tcleval
 **.STEP OCT vco_tail_current 4u 1024u 3
 **.STEP vco_load_pfet_code 1 31 1
 *
-
+.include vco_core_tb.save
 "}
 C {vco_core_segment.sym} -320 -380 0 0 {name=x1}
 C {sg13cmos5l_pr/sg13_lv_nmos.sym} -1280 -430 0 0 {name=M1
@@ -259,7 +259,8 @@ value="
 .lib /foss/pdks/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerMOSlv.lib mos_tt
 .lib /foss/pdks/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerRES.lib res_typ
 
-"}
+"
+}
 C {code.sym} 902.5 583.75 0 0 {name=s4 only_toplevel=false value="
 
 .control
@@ -277,3 +278,4 @@ write vco_core_tb.raw all
 
 "
 }
+C {sg13g2_pr/annotate_fet_params.sym} -920 -380 0 0 {name=annot1 ref=M1}
