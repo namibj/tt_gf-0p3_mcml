@@ -6,15 +6,15 @@ S {}
 F {}
 E {}
 B 2 -1500 40 760 660 {flags=graph
-y1=-1.2709278
-y2=0.9270596
+y1=-0.58101866
+y2=1.1441375
 ypos1=0
 ypos2=2
 divy=5
 subdivy=1
 unity=1
-x1=1.0267779e-08
-x2=5.9733612e-07
+x1=1.9943973e-08
+x2=2.0410567e-08
 divx=5
 subdivx=1
 xlabmag=1.0
@@ -27,10 +27,10 @@ dataset=-1
 unitx=1
 logx=0
 logy=0
-hilight_wave=-1854029104
+hilight_wave=-1
 autoload=0
-sim_type=table
-}
+sim_type=tran
+rawfile=$netlist_dir/vco_core_tb.raw}
 N -540 -500 -500 -500 {lab=VDD}
 N 100 -500 140 -500 {lab=VDD}
 N 100 -260 140 -260 {lab=0}
@@ -165,20 +165,20 @@ C {code_shown.sym} 805 -745 0 0 {name=NGSPICE only_toplevel=true format="tcleval
 
 
 **Xyce-only:
-*.TRAN 500p 500n
-*.MEASURE TRAN output_freq FREQ V(clk_0, clk_2) TD=20n
-*.MEASURE TRAN vco_load_pfet_code EQN\{vco_load_pfet_code\}
-*.MEASURE TRAN vco_tail_current EQN\{vco_tail_current\}
+.TRAN 500p 500n
+.MEASURE TRAN output_freq FREQ V(clk_0, clk_2) TD=20n
+.MEASURE TRAN vco_load_pfet_code EQN\{vco_load_pfet_code\}
+.MEASURE TRAN vco_tail_current EQN\{vco_tail_current\}
 *.PRINT TRAN FORMAT=raw file=vco_core_tb.raw v(*) i(*)
 *
-** First we test a very condensed run, before we put the effort in for the full large one.
-**.STEP OCT vco_tail_current 64u 256u 3
-**.STEP vco_load_pfet_code 1 10 3
+* First we test a very condensed run, before we put the effort in for the full large one.
+*.STEP OCT vco_tail_current 64u 256u 3
+*.STEP vco_load_pfet_code 1 10 3
 *
 **.STEP OCT vco_tail_current 4u 1024u 3
 **.STEP vco_load_pfet_code 1 31 1
 *
-.include vco_core_tb.save
+*.include vco_core_tb.save
 "}
 C {vco_core_segment.sym} -320 -380 0 0 {name=x1}
 C {sg13cmos5l_pr/sg13_lv_nmos.sym} -1280 -430 0 0 {name=M1
@@ -252,30 +252,31 @@ device=resistor
 m=1}
 C {lab_wire.sym} -920 -600 0 1 {name=p3 sig_type=std_logic lab=pfet_size_3}
 C {gnd.sym} -1000 -530 0 0 {name=l10 lab=0}
-C {code_shown.sym} 730 -985 0 0 {name=MODELS1 only_toplevel=true
-format="tcleval( @value )"
-value="
-
-.lib /foss/pdks/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerMOSlv.lib mos_tt
-.lib /foss/pdks/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerRES.lib res_typ
-
-"
-}
 C {code.sym} 902.5 583.75 0 0 {name=s4 only_toplevel=false value="
 
-.control
-save all
-save sub
-save internals
+*.control
+*save all
+*save sub
+*save internals
+*
+*op
+*write vco_core_tb_op.raw all
+*
+*tran 5p 50n
+*write vco_core_tb.raw all
+*
+*.endc
 
-op
-write vco_core_tb_op.raw all
-
-tran 5p 50n
-write vco_core_tb.raw all
-
-.endc
-
-"
-}
+"}
 C {sg13g2_pr/annotate_fet_params.sym} -920 -380 0 0 {name=annot1 ref=M1}
+C {simulator_commands_shown.sym} 130 -900 0 0 {
+name=Libs_Xyce
+simulator=xyce
+only_toplevel=false
+value="tcleval(
+.lib $::MODELS_XYCE/cornerMOSlv.lib mos_tt
+.lib $::MODELS_XYCE/cornerMOShv.lib mos_tt
+.lib $::MODELS_XYCE/cornerRES.lib res_typ
+.lib $::MODELS_XYCE/cornerDIO.lib dio_tt
+)"
+      }
